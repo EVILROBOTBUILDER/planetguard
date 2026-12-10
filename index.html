@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#050814" />
+    <meta name="description" content="Planet Guard — an original-code arcade surface-defense game." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050814'/%3E%3Cpath d='M27 16 7 7l5 9-5 9z' fill='%2367f7e2'/%3E%3C/svg%3E" />
+    <title>Planet Guard — Arcade Surface Defense</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Planet Guard game screen"></canvas>
+
+      <div id="hud" class="hidden">
+        <div class="hud-block">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">000000</span>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">WAVE</span>
+          <span id="hud-wave" class="hud-value">01</span>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">LIVES</span>
+          <span id="hud-lives" class="hud-value lives">◆◆◆</span>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">BOMBS</span>
+          <span id="hud-bombs" class="hud-value bombs">●●</span>
+        </div>
+        <div class="hud-block right">
+          <span class="hud-label">BEST</span>
+          <span id="hud-best" class="hud-value">000000</span>
+        </div>
+      </div>
+
+      <div id="banner" class="hidden">
+        <div id="banner-title"></div>
+        <div id="banner-sub"></div>
+      </div>
+
+      <section id="screen-title" class="screen">
+        <div class="panel title-panel">
+          <p class="kicker">ORIGINAL ARCADE · CANVAS 2D</p>
+          <h1><span class="title-a">PLANET</span><span class="title-b">GUARD</span></h1>
+          <p class="tagline">The skyline is under attack. Fly the thin blue line, rescue the
+            colonists, and hold the perimeter through every wave.</p>
+          <button id="btn-play" class="btn primary">▶ START MISSION</button>
+          <div class="controls-grid">
+            <div><span class="key">← →</span><span class="key">A D</span><span>thrust / reverse</span></div>
+            <div><span class="key">↑ ↓</span><span class="key">W S</span><span>altitude</span></div>
+            <div><span class="key">SPACE</span><span>fire laser</span></div>
+            <div><span class="key">B</span><span>smart bomb (2 per wave / life)</span></div>
+            <div><span class="key">P</span><span>pause</span><span class="key">M</span><span>mute</span></div>
+          </div>
+          <p class="fine">Carriers lift colonists toward the void. Shoot the carrier, then fly
+            beneath the falling colonist to bring them home. If a carrier escapes, the
+            colonist becomes a hunter.</p>
+          <p class="credit">All original code, shapes and synthesized sound. No ripped assets.</p>
+        </div>
+      </section>
+
+      <section id="screen-pause" class="screen hidden">
+        <div class="panel small">
+          <p class="kicker">SYSTEM HOLD</p>
+          <h2>PAUSED</h2>
+          <button id="btn-resume" class="btn primary">RESUME</button>
+          <p class="fine">Press P to return to the perimeter.</p>
+        </div>
+      </section>
+
+      <section id="screen-over" class="screen hidden">
+        <div class="panel small">
+          <p class="kicker">SIGNAL LOST</p>
+          <h2>GAME OVER</h2>
+          <div class="stats">
+            <div><span class="hud-label">SCORE</span><strong id="final-score">0</strong></div>
+            <div><span class="hud-label">WAVE</span><strong id="final-wave">1</strong></div>
+            <div><span class="hud-label">BEST</span><strong id="final-best">0</strong></div>
+          </div>
+          <button id="btn-restart" class="btn primary">↻ PLAY AGAIN</button>
+          <p class="fine">Press Enter to restart.</p>
+        </div>
+      </section>
+
+      <div id="touch-controls" aria-label="Touch controls">
+        <div class="pad">
+          <button class="touch" data-action="left" aria-label="Thrust left">◀</button>
+          <div class="stack">
+            <button class="touch" data-action="up" aria-label="Climb">▲</button>
+            <button class="touch" data-action="down" aria-label="Descend">▼</button>
+          </div>
+          <button class="touch" data-action="right" aria-label="Thrust right">▶</button>
+        </div>
+        <div class="actions">
+          <button class="touch wide" data-action="fire" aria-label="Fire">FIRE</button>
+          <button class="touch wide bomb" data-action="bomb" aria-label="Smart bomb">BOMB</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
